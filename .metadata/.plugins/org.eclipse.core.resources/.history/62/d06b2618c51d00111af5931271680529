@@ -1,0 +1,29 @@
+package com.example.inheritance;
+
+	class Animal {            // Grandparent class
+	    void eat() {
+	        System.out.println("Animal is eating");
+	    }
+	}
+
+	class Dog extends Animal {   // Parent class
+	    void bark() {
+	        System.out.println("Dog is barking");
+	    }
+	}
+
+	class Puppy extends Dog {    // Child class
+	    void weep() {
+	        System.out.println("Puppy is weeping");
+	    }
+	}
+
+	public class Test1 {
+	    public static void main(String[] args) {
+	        Puppy p = new Puppy();
+	        p.eat();
+	        p.bark();
+	        p.weep();
+	    }
+	}
+

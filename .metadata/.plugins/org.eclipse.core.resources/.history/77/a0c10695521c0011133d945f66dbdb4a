@@ -1,0 +1,52 @@
+package com.tcs.methods;
+import java.util.Scanner;
+public class Number {
+
+	    void show(int a) {
+	        System.out.println("Method 1: Integer = " + a);
+	    }
+
+	    void show(int a, int b) {
+	        System.out.println("Method 2: Sum = " + (a + b));
+	    }
+
+	    void show(double a) {
+	        System.out.println("Method 3: Double = " + a);
+	    }
+
+	    void show(String name) {
+	        System.out.println("Method 4: Name = " + name);
+	    }
+
+	    void show(char ch) {
+	        System.out.println("Method 5: Character = " + ch);
+	    }
+
+	    public static void main(String[] args) {
+
+	        Scanner sc = new Scanner(System.in);
+	        Number obj = new Number();
+
+	        System.out.print("Enter int value: ");
+	        int a = sc.nextInt();
+	        obj.show(a);
+
+	        System.out.print("Enter two int values: ");
+	        int b = sc.nextInt();
+	        int c = sc.nextInt();
+	        obj.show(b, c);
+
+	        System.out.print("Enter double value: ");
+	        double d = sc.nextDouble();
+	        obj.show(d);
+	        
+	        sc.nextLine();
+	        System.out.print("Enter name: ");
+	        String name = sc.nextLine();
+	        obj.show(name);
+
+	        System.out.print("Enter character: ");
+	        char ch = sc.next().charAt(0);
+	        obj.show(ch);
+	    }
+	}

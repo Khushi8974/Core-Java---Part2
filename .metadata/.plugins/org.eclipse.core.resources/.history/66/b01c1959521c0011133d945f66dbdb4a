@@ -1,0 +1,33 @@
+package com.tcs.methods;
+import java.util.Scanner;
+public class Number {
+
+	    // Method with 2 parameters
+	    void add(int a, int b) {
+	        System.out.println("Addition of 2 numbers: " + (a + b));
+	    }
+
+	    // Overloaded method with 3 parameters
+	    void add(int a, int b, int c) {
+	        System.out.println("Addition of 3 numbers: " + (a + b + c));
+	    }
+
+	    public static void main(String[] args) {
+
+	        Scanner sc = new Scanner(System.in);
+	        Number obj = new Number();
+
+	        System.out.print("Enter first number: ");
+	        int a = sc.nextInt();
+
+	        System.out.print("Enter second number: ");
+	        int b = sc.nextInt();
+
+	        obj.add(a, b);   // calling first overloaded method
+
+	        System.out.print("Enter third number: ");
+	        int c = sc.nextInt();
+
+	        obj.add(a, b, c);  // calling second overloaded method
+	    }
+	}		    

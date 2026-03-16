@@ -1,0 +1,64 @@
+package com.tcs.methods;
+import java.util.Scanner;
+public class Method {
+
+
+		     // Static Non-Parameterized Method
+		     public static void displayMessage() {
+		         System.out.println("Welcome to Method Types Program");
+		     }
+
+		     // Static Parameterized Method
+		     public static int add(int a, int b) {
+		         return a + b;
+		     }
+
+		     // Non-Static Non-Parameterized Method
+		     public void showInfo() {
+		         System.out.println("This is a Non-Static Non-Parameterized Method");
+		     }
+
+		     // Non-Static Parameterized Method
+		     public int multiply(int x, int y) {
+		         return x * y;
+		     }
+
+		     // Method calling another method
+		     public void callAnotherMethod() {
+		         System.out.println("Calling another method inside this method:");
+		         showInfo(); // calling non-static method
+		     }
+
+		     public static void main(String[] args) {
+
+		         Scanner sc = new Scanner(System.in);
+
+		         // Local variables
+		         int num1, num2;
+
+		         displayMessage(); // calling static method
+
+		         System.out.print("Enter first number: ");
+		         num1 = sc.nextInt();
+
+		         System.out.print("Enter second number: ");
+		         num2 = sc.nextInt();
+
+		         // Calling static parameterized method
+		         int sum = add(num1, num2);
+		         System.out.println("Addition = " + sum);
+
+		         // Creating object for non-static methods
+		         Method obj = new Method();
+
+		         obj.showInfo(); // calling non-static method
+
+		         // Calling parameterized non-static method
+		         int result = obj.multiply(num1, num2);
+		         System.out.println("Multiplication = " + result);
+
+		         // Calling method that calls another method
+		         obj.callAnotherMethod();
+		     }
+		 }
+

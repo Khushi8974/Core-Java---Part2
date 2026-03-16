@@ -1,0 +1,12 @@
+package com.example.inheritance;
+
+public class Test {
+
+	    public static void main(String[] args) {
+	        Dog d = new Dog();
+	        d.eat();   // method from parent class
+	        d.bark();  // method from child class
+	    }
+	}
+
+

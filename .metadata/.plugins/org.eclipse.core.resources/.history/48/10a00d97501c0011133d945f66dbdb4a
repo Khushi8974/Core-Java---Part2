@@ -1,0 +1,60 @@
+package com.tcs.methods;
+import java.util.Scanner;
+public class Method {
+	    // Static Non-Parameterized Method
+	    public static void welcome() {
+	        System.out.println("Welcome to Method Overloading Program");
+	    }
+
+	    // Method Overloading (same method name, different parameters)
+	    public static int add(int a, int b) {
+	        return a + b;
+	    }
+
+	    public static int add(int a, int b, int c) {
+	        return a + b + c;
+	    }
+
+	    // Non-Static Non-Parameterized Method
+	    public void showInfo() {
+	        System.out.println("This is a Non-Static Method");
+	    }
+
+	    // Non-Static Parameterized Method
+	    public void multiply(int x, int y) {
+	        int result = x * y; // local variable
+	        System.out.println("Multiplication = " + result);
+	    }
+
+	    // Method calling another method
+	    public void process(int a, int b) {
+	        System.out.println("Inside process method");
+	        multiply(a, b); // calling another method
+	    }
+
+	    public static void main(String[] args) {
+
+	        Scanner sc = new Scanner(System.in);
+
+	        welcome(); // calling static method
+
+	        System.out.print("Enter first number: ");
+	        int num1 = sc.nextInt();
+
+	        System.out.print("Enter second number: ");
+	        int num2 = sc.nextInt();
+
+	        System.out.print("Enter third number: ");
+	        int num3 = sc.nextInt();
+
+	        // Method Overloading calls
+	        System.out.println("Addition of two numbers = " + add(num1, num2));
+	        System.out.println("Addition of three numbers = " + add(num1, num2, num3));
+
+	        Method obj = new Method();
+
+	        obj.showInfo(); // non-static method
+	        obj.process(num1, num2); // method calling another method
+	    }
+}	
+		    

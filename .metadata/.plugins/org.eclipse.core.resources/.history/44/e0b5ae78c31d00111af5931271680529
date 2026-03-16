@@ -1,0 +1,9 @@
+package com.example.inheritance;
+
+
+public class Dog extends Animal {    // Child class
+	    void bark() {
+	        System.out.println("Dog is barking");
+	    }
+	}
+

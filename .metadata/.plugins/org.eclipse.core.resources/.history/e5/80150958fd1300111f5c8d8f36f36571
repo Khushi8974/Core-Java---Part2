@@ -1,0 +1,144 @@
+package com.tcs.UserInput;
+import java.util.Scanner;
+
+public class TrainTicketBooking {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String trainName = "";
+        String source = "";
+        String destination = "";
+        String travelClass = "";
+        String passengerName = "";
+
+        int age = 0;
+        int ticketPrice = 0;
+        int totalAmount = 0;
+        boolean paymentDone = false;
+
+        System.out.println("=========== WELCOME TO TRAIN BOOKING SYSTEM ===========");
+
+        while (true) {
+
+            System.out.println("\n1. Select Train");
+            System.out.println("2. Enter Passenger Details");
+            System.out.println("3. View Ticket");
+            System.out.println("4. Make Payment");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                // -------- SELECT TRAIN --------
+                case 1:
+
+                    System.out.println("\nAvailable Trains:");
+                    System.out.println("1. Rajdhani Express");
+                    System.out.println("2. Shatabdi Express");
+                    System.out.println("3. Duronto Express");
+                    System.out.println("4. Vande Bharat");
+
+                    int trainChoice = sc.nextInt();
+
+                    switch (trainChoice) {
+                        case 1: trainName = "Rajdhani Express"; break;
+                        case 2: trainName = "Shatabdi Express"; break;
+                        case 3: trainName = "Duronto Express"; break;
+                        case 4: trainName = "Vande Bharat"; break;
+                        default:
+                            System.out.println("Invalid Train!");
+                            continue;
+                    }
+
+                    sc.nextLine();
+
+                    System.out.print("Enter Source Station: ");
+                    source = sc.nextLine();
+
+                    System.out.print("Enter Destination Station: ");
+                    destination = sc.nextLine();
+
+                    System.out.println("\nSelect Class:");
+                    System.out.println("1. Sleeper - 500");
+                    System.out.println("2. AC - 1200");
+                    System.out.println("3. General - 200");
+
+                    int classChoice = sc.nextInt();
+
+                    switch (classChoice) {
+                        case 1:
+                            travelClass = "Sleeper";
+                            ticketPrice = 500;
+                            break;
+                        case 2:
+                            travelClass = "AC";
+                            ticketPrice = 1200;
+                            break;
+                        case 3:
+                            travelClass = "General";
+                            ticketPrice = 200;
+                            break;
+                        default:
+                            System.out.println("Invalid Class!");
+                            continue;
+                    }
+
+                    totalAmount = ticketPrice;
+                    paymentDone = false;
+
+                    System.out.println("Train Selected Successfully 🚆");
+                    break;
+
+                case 2:
+
+                    sc.nextLine();
+
+                    System.out.print("Enter Passenger Name: ");
+                    passengerName = sc.nextLine();
+
+                    System.out.print("Enter Age: ");
+                    age = sc.nextInt();
+
+                    System.out.println("Passenger Details Saved");
+                    break;
+
+                case 3:
+
+                    if (trainName.equals("") || passengerName.equals("")) {
+                        System.out.println("Booking Incomplete!");
+                    } else {
+                        System.out.println("\n========= TICKET =========");
+                        System.out.println("Train: " + trainName);
+                        System.out.println("From: " + source);
+                        System.out.println("To: " + destination);
+                        System.out.println("Class: " + travelClass);
+                        System.out.println("Passenger: " + passengerName);
+                        System.out.println("Age: " + age);
+                        System.out.println("Amount: Rs. " + totalAmount);
+                    }
+                    break;
+
+                //
+                case 4:
+                    if (totalAmount == 0) {
+                        System.out.println("No Booking Found!");
+                    } else {
+                        System.out.println("Payment Successful");
+                        paymentDone = true;
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Thank You for Using Train Booking System");
+                    return;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}
